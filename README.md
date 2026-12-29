@@ -9,7 +9,7 @@ C# 5, her uygulama TEK .cs dosyasi (Host/StaticHost icine gomulu). Zip yok.
 | DynamicHost | Yusuf | DHCP istemcisi (conf yok) | [ ] |
 | DHCPServer | Yusuf | 127.0.0.2:67 UDP | [ ] |
 | DNSServer | Kerem | 127.0.0.3:53 UDP | [ ] |
-| HTTPServer | Muhammed | 127.0.0.4:80 TCP | [ ] |
+| HTTPServer | Muhammed | 127.0.0.4:80 TCP | [ ꪜ] |
 | LoggerHost | Will Smith | 127.0.0.9 -> LogServer | [ ] |
 | LogServer | Will Smith | 127.0.0.5:5514 UDP | [ ] |
 | BSM317_Proje_Raporu.pdf | Hepsi (kendi bolumunu yazar) | - | [ ] |
