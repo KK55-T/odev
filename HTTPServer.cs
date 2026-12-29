@@ -179,7 +179,7 @@ class HTTPServer : StaticHost
         try
         {
             from = c.Client.RemoteEndPoint.ToString();
-            c.ReceiveTimeout = 5000;
+            c.ReceiveTimeout = 30000; // telnet ile elle yazarken hemen kopmamasi icin 30 sn
             NetworkStream ns = c.GetStream();
 
             // ---- HTTP istegi burada parse edilir: istek satiri (METHOD PATH VERSION) ----
@@ -220,7 +220,8 @@ class HTTPServer : StaticHost
             {
                 string cand = rel == "/" ? Path.Combine(root, indexDoc)
                     : Path.GetFullPath(Path.Combine(root, rel.TrimStart('/').Replace('/', Path.DirectorySeparatorChar)));
-                if (cand.StartsWith(root, StringComparison.OrdinalIgnoreCase) && File.Exists(cand)) file = cand;
+                string rootPrefix = root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                if (cand.StartsWith(rootPrefix, StringComparison.OrdinalIgnoreCase) && File.Exists(cand)) file = cand;
             }
 
             if (file == null)
